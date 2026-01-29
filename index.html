@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>緋色書店 - Hiiro Bookstore</title>
+    <meta name="description" content="ミステリー小説専門店とカフェの融合。高知市縄手町の緋色書店。">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#FDF5E6',     // Old Lace: 背景色
+                        main: '#3D2B1F',     // Cistercian Brown: 文字色、主要要素
+                        accent: '#A40001',   // Scarlet: ボタン、強調
+                        text: '#2F2F2F',     // Jet Black: 本文
+                        sub: '#8C7E74',      // サブテキスト
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif JP"', 'serif'],
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'paper-texture': "url('https://www.transparenttextures.com/patterns/cream-paper.png')", // 仮のテクスチャURL、後で変更可能
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* カスタムスタイル */
+        body {
+            background-color: #FDF5E6;
+            color: #3D2B1F;
+            font-family: "Noto Sans JP", sans-serif;
+            /* 背景テクスチャ（オプション） */
+            /* background-image: url('...'); */
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: "Noto Serif JP", serif;
+        }
+
+        /* フェードインアニメーション */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="antialiased leading-relaxed">
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 bg-base/90 backdrop-blur-sm shadow-sm transition-all duration-300"
+        id="header">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#"
+                class="text-2xl font-serif font-bold text-accent tracking-widest hover:opacity-80 transition-opacity">
+                緋色書店
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-main focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="text-main hover:text-accent font-serif transition-colors">About Us</a>
+                <a href="#menu" class="text-main hover:text-accent font-serif transition-colors">Cafe Menu</a>
+                <a href="#books" class="text-main hover:text-accent font-serif transition-colors">Books</a>
+                <a href="#access" class="text-main hover:text-accent font-serif transition-colors">Access</a>
+                <a href="#order"
+                    class="bg-accent text-white px-6 py-2 rounded-sm font-serif hover:bg-opacity-90 transition-all shadow-md">
+                    Order
+                </a>
+            </nav>
+        </div>
+
+        <!-- Mobile Navigation Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-base absolute w-full shadow-lg">
+            <div class="flex flex-col px-6 py-4 space-y-4">
+                <a href="#about" class="text-main hover:text-accent font-serif transition-colors block py-2">About
+                    Us</a>
+                <a href="#menu" class="text-main hover:text-accent font-serif transition-colors block py-2">Cafe
+                    Menu</a>
+                <a href="#books" class="text-main hover:text-accent font-serif transition-colors block py-2">Books</a>
+                <a href="#access" class="text-main hover:text-accent font-serif transition-colors block py-2">Access</a>
+                <a href="#order"
+                    class="bg-accent text-white px-6 py-2 rounded-sm font-serif hover:bg-opacity-90 transition-all shadow-md text-center block">
+                    Order
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center justify-center relative pt-20 overflow-hidden">
+            <!-- Background Image with Overlay -->
+            <div class="absolute inset-0 z-0">
+                <img src="./images/exterior.png" alt="緋色書店 外観"
+                    class="w-full h-full object-cover object-center opacity-40">
+                <div class="absolute inset-0 bg-gradient-to-t from-base via-white/30 to-transparent"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10 text-center fade-in">
+                <div class="inline-block mb-6 p-1 border-b border-accent/50">
+                    <h2 class="text-xl md:text-2xl text-main font-serif tracking-[0.2em]">ミステリー小説と、珈琲の香り。</h2>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-accent font-serif mb-8 leading-tight drop-shadow-sm">
+                    緋色の<br>物語を旅する
+                </h1>
+                <p
+                    class="text-text max-w-lg mx-auto leading-loose mb-12 font-medium bg-white/60 p-6 rounded-sm backdrop-blur-sm shadow-sm md:bg-transparent md:p-0 md:shadow-none">
+                    日常の謎を解き明かすような、<br>
+                    静謐なひとときをお届けします。<br>
+                    あなただけの一冊と出会う場所、緋色書店。
+                </p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <a href="#about"
+                        class="bg-main text-base border border-main px-8 py-3 rounded-sm hover:bg-transparent hover:text-main transition-colors font-serif shadow-md">
+                        緋色書店について
+                    </a>
+                </div>
+            </div>
+
+            <!-- Scroll Down Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <span class="text-main text-sm font-serif tracking-widest">SCROLL</span>
+                <div class="w-[1px] h-8 bg-main mx-auto mt-2"></div>
+            </div>
+        </section>
+
+        <!-- About Us -->
+        <section id="about" class="py-24 bg-white/50 relative overflow-hidden">
+            <div class="container mx-auto px-6">
+
+                <div class="flex flex-col md:flex-row items-center gap-12 md:gap-20">
+                    <!-- Image Side -->
+                    <div class="w-full md:w-1/2 fade-in relative">
+                        <div class="absolute -top-4 -left-4 w-full h-full border-2 border-accent opacity-20 z-0"></div>
+                        <img src="./images/interior.png" alt="緋色書店の内観"
+                            class="relative z-10 w-full rounded-sm shadow-xl grayscale-[10%] hover:grayscale-0 transition-all duration-700">
+                    </div>
+
+                    <!-- Text Side -->
+                    <div class="w-full md:w-1/2 fade-in">
+                        <span class="text-accent font-serif tracking-widest text-sm mb-2 block">Our Story</span>
+                        <h2 class="text-3xl md:text-4xl font-serif text-main mb-8 leading-relaxed">
+                            物語の<br>
+                            「起点」となる場所へ
+                        </h2>
+
+                        <div class="space-y-6 text-text/90 leading-loose text-justify">
+                            <p>
+                                「緋色書店（ひいろ書店）」は、ミステリー小説への深い造詣と、芳醇な珈琲の香りが交差する特別な空間です。
+                            </p>
+                            <p>
+                                店名は、シャーロック・ホームズ初登場作『緋色の研究』に由来します。
+                                店内には象徴的な緋色のカーペットが敷かれ、アンティーク調の家具やあたたかなランプの灯りが、
+                                まるで「名探偵の書斎」に迷い込んだかのような錯覚をもたらします。
+                            </p>
+                            <p>
+                                元教員という経歴を持つ店主が、本を通じて「教え、伝える」情熱を形にしました。
+                                慌ただしい日常から離れ、物語の世界に深く浸るひとときをお過ごしください。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cafe Menu -->
+        <section id="menu" class="py-24 relative">
+            <div class="absolute inset-0 z-0">
+                <!-- Background accent -->
+                <div class="absolute top-1/4 right-0 w-1/3 h-1/2 bg-sub/5 rounded-l-full blur-3xl"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-16 fade-in">
+                    <span class="text-accent font-serif tracking-widest text-sm mb-2 block">Cafe Menu</span>
+                    <h2 class="text-3xl md:text-4xl font-serif text-main">名探偵に捧げるメニュー</h2>
+                    <p class="mt-4 text-text/80">お気に入りの一冊を片手に、至福の時間をお楽しみください。</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- Menu List -->
+                    <div class="order-2 md:order-1 fade-in">
+
+                        <!-- Coffee Section -->
+                        <div class="mb-12">
+                            <h3 class="text-xl font-serif text-main border-b border-main/20 pb-2 mb-6 inline-block">
+                                Original Blend Coffee</h3>
+                            <div class="space-y-8">
+                                <div
+                                    class="group relative pl-4 border-l-2 border-transparent hover:border-accent transition-all">
+                                    <div class="flex justify-between items-baseline mb-1">
+                                        <h4
+                                            class="text-lg font-bold text-main group-hover:text-accent transition-colors">
+                                            ホームズ (Holmes)</h4>
+                                        <span class="text-main font-serif">¥600</span>
+                                    </div>
+                                    <p class="text-sm text-sub">キリッとした苦味とコクがある深煎り。思考を研ぎ澄ます一杯。</p>
+                                </div>
+
+                                <div
+                                    class="group relative pl-4 border-l-2 border-transparent hover:border-accent transition-all">
+                                    <div class="flex justify-between items-baseline mb-1">
+                                        <h4
+                                            class="text-lg font-bold text-main group-hover:text-accent transition-colors">
+                                            ポアロ (Poirot)</h4>
+                                        <span class="text-main font-serif">¥600</span>
+                                    </div>
+                                    <p class="text-sm text-sub">ミルクチョコレートのような甘みとコク。灰色の脳細胞への栄養。</p>
+                                </div>
+
+                                <div
+                                    class="group relative pl-4 border-l-2 border-transparent hover:border-accent transition-all">
+                                    <div class="flex justify-between items-baseline mb-1">
+                                        <h4
+                                            class="text-lg font-bold text-main group-hover:text-accent transition-colors">
+                                            マープル (Marple)</h4>
+                                        <span class="text-main font-serif">¥600</span>
+                                    </div>
+                                    <p class="text-sm text-sub">紅茶のような華やかな酸味の浅煎り。優雅な推理の時間。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Food Section -->
+                        <div>
+                            <h3 class="text-xl font-serif text-main border-b border-main/20 pb-2 mb-6 inline-block">
+                                Light Meal & Sweets</h3>
+                            <div class="space-y-8">
+                                <div
+                                    class="group relative pl-4 border-l-2 border-transparent hover:border-accent transition-all">
+                                    <div class="flex justify-between items-baseline mb-1">
+                                        <h4
+                                            class="text-lg font-bold text-main group-hover:text-accent transition-colors">
+                                            ひいろグラタン</h4>
+                                        <span class="text-main font-serif">¥950</span>
+                                    </div>
+                                    <p class="text-sm text-sub">店内の雰囲気と同様の「優しい味」が特徴の温かな一品。</p>
+                                </div>
+
+                                <div
+                                    class="group relative pl-4 border-l-2 border-transparent hover:border-accent transition-all">
+                                    <div class="flex justify-between items-baseline mb-1">
+                                        <h4
+                                            class="text-lg font-bold text-main group-hover:text-accent transition-colors">
+                                            季節のぜんざい</h4>
+                                        <span class="text-main font-serif">¥800</span>
+                                    </div>
+                                    <p class="text-sm text-sub">新年読書会など、折々に提供される季節の限定甘味。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Menu Image -->
+                    <div class="order-1 md:order-2 fade-in relative">
+                        <div class="relative overflow-hidden rounded-sm shadow-xl aspect-[4/5] group">
+                            <img src="./images/coffee.png" alt="書斎でのコーヒー"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors">
+                            </div>
+                        </div>
+                        <div
+                            class="absolute -bottom-6 -right-6 w-32 h-32 bg-base border-t border-l border-main/20 p-4 hidden md:flex items-center justify-center shadow-sm">
+                            <p class="font-serif text-accent text-center text-xs leading-loose">
+                                芳醇な香りは、<br>謎を解く<br>鍵となる。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Books & Services -->
+        <section id="books" class="py-24 bg-base relative">
+            <div class="container mx-auto px-6">
+                <!-- Text Header -->
+                <div class="text-center mb-16 fade-in">
+                    <span class="text-accent font-serif tracking-widest text-sm mb-2 block">Books & Services</span>
+                    <h2 class="text-3xl md:text-4xl font-serif text-main">専門書店としての矜持</h2>
+                    <p class="mt-4 text-text/80">
+                        新刊から古本まで、店主厳選のミステリー。<br>
+                        未知なる物語との出会いをサポートします。
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+
+                    <!-- Service Details -->
+                    <div class="space-y-12 fade-in">
+
+                        <!-- Service 1 -->
+                        <div class="flex gap-6">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 bg-main text-base rounded-full flex items-center justify-center font-serif text-xl shadow-md">
+                                01</div>
+                            <div>
+                                <h3 class="text-xl font-bold font-serif text-main mb-2">ひいろ選書サービス</h3>
+                                <p class="text-text/80 leading-relaxed text-sm">
+                                    「今の気分」や「好みの作家」をお伝えください。店主があなたにぴったりの一冊を選び抜きます。
+                                    アガサ・クリスティーや松本清張など、作家別の深掘り選書も可能です。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Service 2 -->
+                        <div class="flex gap-6">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 bg-main text-base rounded-full flex items-center justify-center font-serif text-xl shadow-md">
+                                02</div>
+                            <div>
+                                <h3 class="text-xl font-bold font-serif text-main mb-2">読書会・イベント</h3>
+                                <p class="text-text/80 leading-relaxed text-sm">
+                                    「コナン・ドイル読書会」や深夜の「積読解消会」など、定期的にイベントを開催。
+                                    同じ物語を愛する仲間との語らいは、読書体験をより豊かにします。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Service 3 -->
+                        <div class="flex gap-6">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 bg-main text-base rounded-full flex items-center justify-center font-serif text-xl shadow-md">
+                                03</div>
+                            <div>
+                                <h3 class="text-xl font-bold font-serif text-main mb-2">オリジナルグッズ</h3>
+                                <p class="text-text/80 leading-relaxed text-sm">
+                                    読んだ本を168冊記録できる「オリジナル読書ノート」や、
+                                    使い込むほどに味が出る特製ブックカバーなど、読書家のためのアイテムをご用意。
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Image -->
+                    <div class="fade-in relative">
+                        <div class="absolute inset-0 bg-accent/5 transform rotate-3 rounded-sm z-0"></div>
+                        <img src="./images/books.png" alt="選書サービス"
+                            class="relative z-10 w-full rounded-sm shadow-xl transform hover:-translate-y-2 transition-transform duration-500">
+                        <div
+                            class="absolute -bottom-5 -left-5 bg-white p-4 shadow-lg z-20 max-w-xs transform -rotate-1 hidden md:block border border-gray-100">
+                            <p class="font-handwriting text-main text-sm italic">
+                                "Curated for you..."<br>
+                                あなただけの物語を、<br>心を込めて。
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Form -->
+        <section id="order" class="py-24 bg-white/50 border-t border-main/10">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="text-center mb-16 fade-in">
+                    <span class="text-accent font-serif tracking-widest text-sm mb-2 block">Book Order</span>
+                    <h2 class="text-3xl md:text-4xl font-serif text-main mb-6">店舗受け取り注文</h2>
+                    <p class="text-text/80 leading-loose">
+                        欲しい本を確実に。<br>
+                        ご注文いただいた本は、店舗にてお取り置きいたします。<br>
+                        <span class="text-xs text-sub block mt-2">※送料・手数料はかかりません。お支払いは店頭にて。</span>
+                    </p>
+
+                    <!-- Note on availability -->
+                    <div class="mt-6 bg-accent/5 border border-accent/20 p-4 rounded-sm inline-block text-left">
+                        <p class="text-xs text-main/80 flex items-start gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-accent mt-0.5 flex-shrink-0"
+                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>稀に入荷困難な書籍もございます（確率は約1%）。その際はご連絡いたします。</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 md:p-12 rounded-sm shadow-xl border-t-4 border-accent fade-in">
+                    <form action="#" method="POST" class="space-y-8"
+                        onsubmit="event.preventDefault(); alert('デモサイトのため送信されません。');">
+
+                        <!-- Book Info -->
+                        <div>
+                            <h3 class="text-lg font-serif text-main border-b border-gray-200 pb-2 mb-4">書籍情報</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">書籍タイトル <span
+                                            class="text-accent">*</span></label>
+                                    <input type="text" required
+                                        class="w-full border-gray-300 border p-3 rounded-sm focus:ring-accent focus:border-accent bg-base/20"
+                                        placeholder="例：そして誰もいなくなった">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">著者名</label>
+                                    <input type="text"
+                                        class="w-full border-gray-300 border p-3 rounded-sm focus:ring-accent focus:border-accent bg-base/20"
+                                        placeholder="例：アガサ・クリスティー">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">出版社 / ISBN</label>
+                                    <input type="text"
+                                        class="w-full border-gray-300 border p-3 rounded-sm focus:ring-accent focus:border-accent bg-base/20"
+                                        placeholder="出版社名や13桁コード">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Date -->
+                        <div>
+                            <h3 class="text-lg font-serif text-main border-b border-gray-200 pb-2 mb-4">受け取り希望</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">希望日</label>
+                                    <input type="date"
+                                        class="w-full border-gray-300 border p-3 rounded-sm focus:ring-accent focus:border-accent bg-base/20">
+                                    <p class="text-xs text-sub mt-1">※定休日：火・水</p>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">希望時間帯</label>
+                                    <select
+                                        class="w-full border-gray-300 border p-3 rounded-sm focus:ring-accent focus:border-accent bg-base/20">
+                                        <option>指定なし</option>
+                                        <option>11:00 - 13:00</option>
+                                        <option>13:00 - 15:00</option>
+                                        <option>15:00 - 17:00</option>
+                                        <option>18:30 - 22:00 (金曜のみ)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Customer Info -->
+                        <div>
+                            <h3 class="text-lg font-serif text-main border-b border-gray-200 pb-2 mb-4">お客様情報</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">お名前 <span
+                                            class="text-accent">*</span></label>
+                                    <input type="text" required
+                                        class="w-full border-gray-300 border p-3 rounded-sm focus:ring-accent focus:border-accent bg-base/20">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">メールアドレス <span
+                                            class="text-accent">*</span></label>
+                                    <input type="email" required
+                                        class="w-full border-gray-300 border p-3 rounded-sm focus:ring-accent focus:border-accent bg-base/20">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">店主へのメッセージ（任意）</label>
+                                    <textarea rows="3"
+                                        class="w-full border-gray-300 border p-3 rounded-sm focus:ring-accent focus:border-accent bg-base/20"
+                                        placeholder="選書のご相談や、お探しの本の詳細などご自由に。"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center pt-4">
+                            <button type="submit"
+                                class="bg-accent text-white font-serif px-12 py-4 rounded-sm shadow-md hover:bg-opacity-90 transition-all transform hover:scale-105 tracking-widest text-lg w-full md:w-auto">
+                                謎を解き明かす一歩を<br><span
+                                    class="text-xs opacity-80 font-sans tracking-normal block mt-1">（注文を確定する）</span>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Access -->
+        <section id="access" class="py-20 bg-main text-base relative overflow-hidden">
+            <!-- Background Texture -->
+            <div class="absolute inset-0 z-0 opacity-10"
+                style="background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #000 10px, #000 11px);">
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="flex flex-col md:flex-row gap-12 items-start justify-between">
+
+                    <!-- Info -->
+                    <div class="w-full md:w-5/12 fade-in">
+                        <h2 class="text-3xl font-serif mb-8 border-b border-base/30 pb-4 inline-block">Access</h2>
+
+                        <div class="space-y-6 font-serif">
+                            <div>
+                                <h3 class="text-xl mb-2 text-accent">緋色書店（ひいろ書店）</h3>
+                                <p class="leading-loose opacity-90">
+                                    〒780-0000<br>
+                                    高知県高知市縄手町 XX-XX<br>
+                                </p>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold mb-1 opacity-80">営業時間</h4>
+                                <p class="leading-loose opacity-90">
+                                    11:00 - 17:00<br>
+                                    金曜のみ夜営業: 18:30 - 22:00
+                                </p>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold mb-1 opacity-80">定休日</h4>
+                                <p class="opacity-90">火曜日・水曜日</p>
+                            </div>
+
+                            <div class="pt-6 flex gap-4">
+                                <a href="https://www.instagram.com/hiirosyoten/" target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="text-base hover:text-accent transition-colors flex items-center gap-2 border border-base/30 px-4 py-2 rounded-sm group">
+                                    <svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="currentColor"
+                                        viewBox="0 0 24 24" aria-hidden="true">
+                                        <path fill-rule="evenodd"
+                                            d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772 4.902 4.902 0 011.772-1.153c.636-.247 1.363-.416 2.427-.465 1.067-.047 1.407-.06 3.488-.06h.08zm1.696 13.84c-1.31.832-2.32-.42-2.32-1.933 0-.77.37-1.433 1.107-1.633.287-.08.627-.12.92-.12a2.38 2.38 0 011.666.707c.88.893.613 2.22-.64 2.98h-.733z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                    @hiirosyoten
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div
+                        class="w-full md:w-7/12 h-64 md:h-auto min-h-[300px] bg-base/10 rounded-sm relative fade-in border border-base/20 overflow-hidden shadow-lg grayscale-[20%] hover:grayscale-0 transition-all duration-700">
+                        <iframe src="https://maps.google.com/maps?q=高知県高知市縄手町&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                            class="absolute inset-0 w-full h-full">
+                        </iframe>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-main text-base border-t border-base/20 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-serif tracking-wider text-sm">&copy; 2026 緋色書店. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Intersection Observer for Fade-in animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Animate only once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
